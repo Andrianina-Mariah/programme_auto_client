@@ -54,3 +54,37 @@ Content Delivery Network :
 - servir photo ou quelque chose statique pas forcèmentt dans site de assets 
 - repliquer partout dans le monde 
 - peux faire en cache
+
+découpler generation qr patient et l'enregistrement patient: 2 programmes différents
+synchrone
+sauvegarde en base et génération de qr code
+Middleware : principe ()
+[Message brocker]
+    App à installer et qui tourne sur un port 
+    on appel par un api
+    se connecte comme dans un socket
+    1 producer et 1 consummer de message
+    quand il produit un message c'est dans un QUEUE 
+    quand on utilise QUEUE onn choisit une instance
+    message en chaine de caratère
+    
+Créer un programme consummer programme standalone: générer qr-code et le met dans le cdn ?
+
+09/12/26
+Sprint: parametre + ordonnance
+Consultation: medecin, établissement médical, patient: table d'association 3 entités
+3 FK, date et heure
+1 consultation -> 1 parametre et 1 ordonnance
+Parametre: temperature, tension, poids, pouls
+Ordonnance: tsy maintsy misy entité médicaments et posologie
+	table medicament: id, libelle
+	
+url qui appelle api
+
+11/12/26
+thread principal
+streaming processing: marche en parallèle
+bach processing: en attente
+pas de profil mais saisi de consultation
+lien andehananle qrcode -> qui appelle une api mais pas jusqu'en base
+cdn: autre app manana virtual host mitotona ao amle qrcode

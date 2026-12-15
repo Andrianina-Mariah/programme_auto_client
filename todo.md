@@ -318,7 +318,7 @@ Un système dans lequel chaque patient possède un QR code permettant d'accéder
 
 ```text
                  SPRINT 1
-       
+     
                   MySQL
                     |
                     v
@@ -368,3 +368,139 @@ Un système dans lequel chaque patient possède un QR code permettant d'accéder
 ```
 
 **Remarque :** le programme autonome récupère les patients par l'API Spring Boot. Il n'a donc pas besoin d'un accès direct à MySQL pour cette opération. Le repository Spring Boot reste responsable de l'accès à la base de données.
+
+
+# TODO — Programme autonome de gestion des patients avec RabbitMQ
+
+## Architecture générale
+
+- MySQL : stockage des patients.
+- Spring Boot : API REST et Producer.
+- RabbitMQ : Message Broker et queue de messages.
+- Java autonome (`qr-client`) : Consumer et générateur de QR codes.
+- CDN : stockage des images QR.
+- PHP : réception de l'identifiant du patient et affichage de ses informations.
+
+---
+
+# SPRINT 1 — CRUD Patient, Message Broker et génération autonome des QR codes
+
+## 1. Préparation de l'environnement
+
+- [ ] Installer Erlang/OTP.
+- [ ] Installer RabbitMQ Server.
+- [ ] Activer le service RabbitMQ.
+- [ ] Activer RabbitMQ Management Plugin.
+- [ ] Vérifier l'accès à l'interface RabbitMQ.
+- [ ] Vérifier que le port 5672 est accessible.
+- [ ] Créer la queue `patient-queue`.
+
+## 2. Gestion des patients — Spring Boot
+
+- [ ] Créer la base de données MySQL.
+- [ ] Créer la table `patient`.
+- [ ] Configurer la connexion MySQL dans Spring Boot.
+- [ ] Créer l'entité `Patient`.
+- [ ] Créer `PatientRepository`.
+- [ ] Créer `PatientController`.
+- [ ] Implémenter Create Patient.
+- [ ] Implémenter Read Patients.
+- [ ] Implémenter Read Patient by ID.
+- [ ] Implémenter Update Patient.
+- [ ] Implémenter Delete Patient.
+- [ ] Tester les endpoints REST avec curl.
+
+## 3. Producer — Spring Boot vers RabbitMQ
+
+- [ ] Ajouter la dépendance Spring AMQP.
+- [ ] Configurer la connexion à RabbitMQ.
+- [ ] Configurer la queue `patient-queue`.
+- [ ] Créer une classe `PatientProducer`.
+- [ ] Envoyer l'identifiant du patient après son enregistrement réussi en base.
+- [ ] Envoyer l'identifiant sous forme de chaîne de caractères.
+- [ ] Vérifier que les messages arrivent dans la queue.
+- [ ] Tester avec plusieurs patients.
+
+## 4. Consumer — Programme Java autonome
+
+- [ ] Conserver le projet autonome `qr-client`.
+- [ ] Ajouter le client Java RabbitMQ.
+- [ ] Configurer la connexion au Message Broker.
+- [ ] Créer une classe `PatientConsumer`.
+- [ ] Écouter la queue `patient-queue`.
+- [ ] Recevoir l'identifiant du patient.
+- [ ] Récupérer les informations du patient via l'API Spring Boot.
+- [ ] Générer le QR code avec ZXing.
+- [ ] Construire l'URL PHP contenant l'identifiant du patient.
+- [ ] Enregistrer le QR code dans `cdn/patient/{id}/qr-code.jpeg`.
+- [ ] Confirmer le traitement du message auprès de RabbitMQ.
+- [ ] Gérer les erreurs de génération sans perdre les messages.
+
+## 5. Tests et validation du Sprint 1
+
+- [ ] Enregistrer un patient depuis Spring Boot.
+- [ ] Vérifier son enregistrement dans MySQL.
+- [ ] Vérifier l'envoi automatique du message.
+- [ ] Vérifier sa présence dans la queue.
+- [ ] Vérifier sa consommation par le programme autonome.
+- [ ] Vérifier la récupération des informations du patient.
+- [ ] Vérifier la génération du QR code.
+- [ ] Vérifier l'enregistrement de l'image dans le CDN.
+- [ ] Vérifier que plusieurs patients peuvent être traités.
+- [ ] Vérifier qu'un message en erreur peut être repris sans perte.
+
+**Résultat attendu :** après l'enregistrement d'un patient, le Producer envoie son identifiant à RabbitMQ. Le Consumer récupère le message et génère automatiquement le QR code dans le CDN, sans que Spring Boot ait besoin de générer lui-même l'image.
+
+---
+
+# SPRINT 2 — Lecture du QR code et affichage des informations avec PHP
+
+## 1. Préparation de PHP
+
+- [ ] Préparer le projet PHP.
+- [ ] Configurer la réception de l'identifiant du patient dans l'URL.
+- [ ] Vérifier que l'identifiant reçu est valide.
+
+## 2. Communication avec Spring Boot
+
+- [ ] Créer une fonction PHP pour appeler l'API Spring Boot.
+- [ ] Envoyer une requête GET avec l'identifiant du patient.
+- [ ] Récupérer les données JSON.
+- [ ] Décoder la réponse JSON.
+- [ ] Gérer le cas où le patient n'existe pas.
+- [ ] Gérer les erreurs de connexion à l'API.
+
+## 3. Affichage des informations
+
+- [ ] Afficher le nom et le prénom.
+- [ ] Afficher la date de naissance.
+- [ ] Afficher le sexe.
+- [ ] Afficher le téléphone.
+- [ ] Afficher l'adresse e-mail.
+- [ ] Ajouter une présentation propre des informations.
+
+## 4. Tests et validation du Sprint 2
+
+- [ ] Scanner un QR code généré au Sprint 1.
+- [ ] Vérifier l'ouverture de l'URL PHP.
+- [ ] Vérifier la récupération de l'identifiant.
+- [ ] Vérifier l'appel à l'API Spring Boot.
+- [ ] Vérifier l'affichage des informations.
+- [ ] Tester avec plusieurs patients.
+- [ ] Tester avec un identifiant inexistant.
+
+**Résultat attendu :** lorsqu'on scanne un QR code, le navigateur ouvre la page PHP correspondante et affiche les informations du patient récupérées depuis Spring Boot.
+
+---
+
+# État final attendu
+
+- [ ] CRUD Patient fonctionnel.
+- [ ] Communication Spring Boot → RabbitMQ fonctionnelle.
+- [ ] Queue opérationnelle.
+- [ ] Consumer autonome fonctionnel.
+- [ ] Génération automatique des QR codes.
+- [ ] Stockage des QR codes dans le CDN.
+- [ ] Lecture des QR codes.
+- [ ] Récupération des données depuis l'API.
+- [ ] Affichage des informations avec PHP.

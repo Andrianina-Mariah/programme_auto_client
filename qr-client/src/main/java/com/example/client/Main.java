@@ -42,11 +42,11 @@ public class Main {
             // 7. Vérifier si le QR code existe déjà
             if (Files.exists(qrCode)) {
 
-                System.out.println(
-                        "QR code déjà existant pour le patient " + id
-                );
+            //     System.out.println(
+            //             "QR code déjà existant pour le patient " + id
+            //     );
 
-            } else {
+            // } else {
 
                 // 8. Générer le QR code
                 qrGenerator.genererQRCode(
