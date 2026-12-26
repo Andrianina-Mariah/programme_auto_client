@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter un patient - MedCare</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="logo">MedCare</div>
+
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="ajouter-patient.html" class="active">Ajouter un patient</a>
+        </nav>
+    </header>
+
+    <main class="form-page">
+        <div class="page-heading">
+            <span class="eyebrow">GESTION DES PATIENTS</span>
+            <h1>Ajouter un nouveau patient</h1>
+            <p>Renseignez les informations personnelles du patient.</p>
+        </div>
+
+        <section class="form-section">
+            <form id="form-patient">
+
+                <div class="form-grid">
+                    <div>
+                        <label for="nom">Nom</label>
+                        <input type="text" id="nom" name="nom" required>
+                    </div>
+
+                    <div>
+                        <label for="prenom">Prénom</label>
+                        <input type="text" id="prenom" name="prenom" required>
+                    </div>
+
+                    <div>
+                        <label for="dateNaissance">Date de naissance</label>
+                        <input type="date" id="dateNaissance"
+                               name="dateNaissance" required>
+                    </div>
+
+                    <div>
+                        <label for="sexe">Sexe</label>
+                        <select id="sexe" name="sexe" required>
+                            <option value="">Choisir le sexe</option>
+                            <option value="Masculin">Masculin</option>
+                            <option value="Féminin">Féminin</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="email">Adresse e-mail</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div>
+                        <label for="telephone">Téléphone</label>
+                        <input type="tel" id="telephone"
+                               name="telephone" required>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a href="index.html" class="btn-cancel">Annuler</a>
+                    <button type="submit">Enregistrer le patient</button>
+                </div>
+
+                <p id="message-patient"></p>
+
+            </form>
+        </section>
+    </main>
+
+    <script src="ajouter-patient.js"></script>
+</body>
+</html>

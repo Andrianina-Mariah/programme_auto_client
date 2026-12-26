@@ -1,0 +1,829 @@
+/* =================================
+   1. VARIABLES ET STYLE GENERAL
+================================= */
+
+:root {
+    --navy: #142d4e;
+    --blue: #2878b5;
+    --blue-light: #eaf3fb;
+    --background: #f3f6fa;
+    --white: #ffffff;
+    --text: #24364b;
+    --muted: #8492a6;
+    --border: #e6ebf1;
+    --shadow: 0 5px 20px rgba(20, 45, 78, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* =================================
+   2. BARRE DE NAVIGATION
+================================= */
+
+.topbar {
+    background: var(--navy);
+    color: white;
+    min-height: 82px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    background: #2878b5;
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+.logo h1 {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.logo p {
+    font-size: 11px;
+    color: #a9bed3;
+    letter-spacing: 1px;
+}
+
+.topbar nav {
+    display: flex;
+    gap: 32px;
+}
+
+.topbar nav a {
+    color: #d4dfeb;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.topbar nav a:hover {
+    color: white;
+}
+
+/* =================================
+   3. CONTENU PRINCIPAL
+================================= */
+
+main {
+    max-width: 1250px;
+    margin: 38px auto;
+    padding: 0 25px;
+}
+
+.page-heading {
+    margin-bottom: 28px;
+}
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.page-heading h2 {
+    color: var(--navy);
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* =================================
+   4. CARTES
+================================= */
+
+section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.eyebrow {
+    display: block;
+    color: var(--blue);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    margin-bottom: 5px;
+}
+
+section h2 {
+    color: var(--navy);
+    font-size: 18px;
+    font-weight: 650;
+}
+
+.section-icon {
+    width: 39px;
+    height: 39px;
+    border-radius: 10px;
+    background: var(--blue-light);
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+/* =================================
+   5. RECHERCHE
+================================= */
+
+.search-section {
+    padding: 24px 28px;
+    margin-bottom: 25px;
+}
+
+.recherche-container {
+    display: flex;
+    gap: 12px;
+}
+
+.recherche-container select {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #f8fafc;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+}
+
+.recherche-container select:focus {
+    border-color: var(--blue);
+}
+
+.recherche-container button {
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 25px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.recherche-container button:hover {
+    background: var(--navy);
+}
+
+/* =================================
+   6. FICHE PATIENT ET QR CODE
+================================= */
+
+.patient-layout {
+    display: grid;
+    grid-template-columns: 1fr 310px;
+    gap: 25px;
+    align-items: stretch;
+    margin-bottom: 25px;
+}
+
+.patient-card {
+    padding: 27px;
+}
+
+#patient-informations {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+#patient-informations p {
+    background: #f7f9fc;
+    border: 1px solid #edf1f6;
+    border-radius: 9px;
+    padding: 16px;
+    font-size: 13px;
+    color: var(--text);
+    overflow-wrap: anywhere;
+    transition: 0.2s;
+}
+
+#patient-informations p:hover {
+    background: var(--blue-light);
+    border-color: #d8e8f6;
+}
+
+/* =================================
+   7. QR CODE
+================================= */
+
+.qr-card {
+    padding: 27px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.qr-card h2 {
+    margin-bottom: 18px;
+}
+
+.qr-container {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+}
+
+#qr-image {
+    display: block;
+    width: 190px;
+    height: 190px;
+    object-fit: contain;
+}
+
+.qr-card > p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 15px;
+    max-width: 230px;
+}
+
+/* =================================
+   8. HISTORIQUE DES CONSULTATIONS
+================================= */
+
+.consultations-section {
+    padding: 27px;
+}
+
+#liste-consultations article {
+    background: #fbfcfe;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--blue);
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 17px;
+    transition: 0.2s;
+}
+
+#liste-consultations article:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+}
+
+#liste-consultations article:last-child {
+    margin-bottom: 0;
+}
+
+#liste-consultations h3 {
+    color: var(--blue);
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+#liste-consultations h4 {
+    color: var(--navy);
+    font-size: 14px;
+    margin-top: 20px;
+    margin-bottom: 9px;
+}
+
+#liste-consultations p {
+    color: #596b80;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+/* =================================
+   9. PIED DE PAGE
+================================= */
+
+footer {
+    text-align: center;
+    padding: 25px 10px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* =================================
+   10. RESPONSIVE
+================================= */
+
+@media (max-width: 850px) {
+    .patient-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .qr-card {
+        padding: 25px;
+    }
+
+    .topbar {
+        padding: 18px 25px;
+    }
+}
+
+@media (max-width: 600px) {
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 17px;
+    }
+
+    .topbar nav {
+        gap: 18px;
+        flex-wrap: wrap;
+    }
+
+    .topbar nav a {
+        font-size: 12px;
+    }
+
+    main {
+        margin: 25px auto;
+        padding: 0 14px;
+    }
+
+    .page-heading h2 {
+        font-size: 23px;
+    }
+
+    .search-section,
+    .patient-card,
+    .consultations-section {
+        padding: 20px;
+    }
+
+    .recherche-container {
+        flex-direction: column;
+    }
+
+    #patient-informations {
+        grid-template-columns: 1fr;
+    }
+
+    #qr-image {
+        width: 180px;
+        height: 180px;
+    }
+}
+
+/* =================================
+   NOUVEAU DESIGN DES CONSULTATIONS
+================================= */
+
+.consultation-card {
+    background: #ffffff;
+    border: 1px solid #e5ebf2;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 22px;
+    transition: 0.25s ease;
+}
+
+.consultation-card:hover {
+    box-shadow: 0 8px 25px rgba(20, 45, 78, 0.08);
+    transform: translateY(-2px);
+}
+
+/* En-tête */
+
+.consultation-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #edf1f5;
+}
+
+.consultation-header h3 {
+    color: #142d4e;
+    font-size: 19px;
+    margin: 4px 0;
+}
+
+.consultation-time {
+    color: #8492a6;
+    font-size: 13px;
+}
+
+.consultation-status {
+    background: #e8f5ee;
+    color: #278052;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Médecin et établissement */
+
+.consultation-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin: 22px 0;
+}
+
+.detail-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #f7f9fc;
+    border: 1px solid #edf1f6;
+    padding: 17px;
+    border-radius: 10px;
+}
+
+.detail-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eaf3fb;
+    color: #2878b5;
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+.detail-box small {
+    display: block;
+    color: #8492a6;
+    font-size: 10px;
+    letter-spacing: 0.6px;
+}
+
+.detail-box p {
+    color: #24364b;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 3px 0;
+    overflow-wrap: anywhere;
+}
+
+/* Sections médicales */
+
+.medical-section {
+    margin-top: 23px;
+}
+
+.medical-section h4 {
+    color: #142d4e;
+    font-size: 15px;
+    margin-bottom: 14px;
+}
+
+/* Paramètres */
+
+.parameter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.parameter-box {
+    background: #f4f8fc;
+    border: 1px solid #e7eef6;
+    padding: 16px;
+    border-radius: 10px;
+}
+
+.parameter-box small {
+    display: block;
+    color: #8492a6;
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.parameter-box strong {
+    color: #2878b5;
+    font-size: 19px;
+}
+
+.parameter-box strong span {
+    color: #8492a6;
+    font-size: 12px;
+}
+
+/* Ordonnance */
+
+.prescription {
+    background: #fbfcfe;
+    border: 1px solid #edf1f5;
+    border-radius: 10px;
+    padding: 18px;
+}
+
+.medicine-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.medicine-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    border: 1px solid #edf1f5;
+    border-radius: 8px;
+    padding: 13px 15px;
+}
+
+.medicine-item strong {
+    display: block;
+    color: #24364b;
+    font-size: 14px;
+}
+
+.medicine-item small {
+    display: block;
+    color: #8492a6;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.medicine-item p {
+    color: #2878b5;
+    font-size: 13px;
+    text-align: right;
+}
+
+.empty-message {
+    color: #8492a6;
+    font-size: 13px;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+    .consultation-details {
+        grid-template-columns: 1fr;
+    }
+
+    .parameter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .consultation-header {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .medicine-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .medicine-item p {
+        text-align: left;
+    }
+}
+
+
+/* =================================
+   FORMULAIRES MEDCARE
+================================= */
+
+.form-page {
+    max-width: 1100px;
+    margin: 45px auto;
+    padding: 0 25px 50px;
+}
+
+.page-heading {
+    margin-bottom: 30px;
+}
+
+.page-heading .eyebrow {
+    color: #3979a9;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.page-heading h1 {
+    color: #193653;
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.page-heading p {
+    color: #64748b;
+    font-size: 15px;
+}
+
+.form-section {
+    background: #ffffff;
+    padding: 25px 30px;
+    margin-bottom: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(15, 40, 70, 0.04);
+}
+
+.form-section h2 {
+    color: #193653;
+    font-size: 18px;
+    margin: 0 0 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #edf1f5;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 25px;
+}
+
+.form-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-section label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-section input,
+.form-section select,
+.ligne-medicament input,
+.ligne-medicament select {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: #fff;
+    color: #334155;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-section input:focus,
+.form-section select:focus,
+.ligne-medicament input:focus,
+.ligne-medicament select:focus {
+    border-color: #3979a9;
+    box-shadow: 0 0 0 3px rgba(57, 121, 169, 0.12);
+}
+
+/* Lignes de médicaments */
+
+#liste-medicaments {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.ligne-medicament {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr auto;
+    gap: 12px;
+    align-items: center;
+    padding: 15px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.ligne-medicament button {
+    min-height: 40px;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 7px;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Boutons */
+
+#ajouter-medicament {
+    padding: 11px 17px;
+    border: 1px dashed #3979a9;
+    border-radius: 7px;
+    background: #eff6ff;
+    color: #245b87;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#ajouter-medicament:hover {
+    background: #dbeafe;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.form-actions button {
+    padding: 13px 22px;
+    border: none;
+    border-radius: 7px;
+    background: #193f63;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.form-actions button:hover {
+    background: #245b87;
+}
+
+.form-actions .btn-cancel {
+    padding: 12px 18px;
+    border-radius: 7px;
+    background: #e2e8f0;
+    color: #334155;
+    text-decoration: none;
+}
+
+#message-consultation {
+    margin-top: 18px;
+    font-weight: 600;
+}
+
+/* Adaptation mobile */
+
+@media (max-width: 700px) {
+    .form-page {
+        margin-top: 25px;
+        padding: 0 15px 35px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-section {
+        padding: 20px 17px;
+    }
+
+    .ligne-medicament {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-actions button,
+    .form-actions .btn-cancel {
+        text-align: center;
+    }
+}

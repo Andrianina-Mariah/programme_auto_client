@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter une consultation - MedCare</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="logo">MedCare</div>
+
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="ajouter-patient.html">Ajouter un patient</a>
+            <a href="ajouter-consultation.html" class="active">
+                Ajouter une consultation
+            </a>
+        </nav>
+    </header>
+
+    <main class="form-page">
+
+        <div class="page-heading">
+            <span class="eyebrow">GESTION MÉDICALE</span>
+            <h1>Nouvelle consultation</h1>
+            <p>Enregistrer une consultation et son suivi médical.</p>
+        </div>
+
+        <form id="form-consultation">
+
+            <!-- Informations de la consultation -->
+            <section class="form-section">
+                <h2>1. Informations de la consultation</h2>
+
+                <div class="form-grid">
+
+                    <div>
+                        <label for="patient">Patient</label>
+                        <select id="patient" required>
+                            <option value="">Chargement des patients...</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="medecin">Médecin</label>
+                        <select id="medecin" required>
+                            <option value="">Chargement des médecins...</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="etablissement">Établissement médical</label>
+                        <select id="etablissement" required>
+                            <option value="">Chargement des établissements...</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="dateConsultation">Date</label>
+                        <input type="date" id="dateConsultation" required>
+                    </div>
+
+                    <div>
+                        <label for="heureConsultation">Heure</label>
+                        <input type="time" id="heureConsultation" required>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Paramètres médicaux -->
+            <section class="form-section">
+                <h2>2. Paramètres médicaux</h2>
+
+                <div class="form-grid">
+
+                    <div>
+                        <label for="temperature">Température (°C)</label>
+                        <input type="number" id="temperature"
+                               step="0.1" min="0" required>
+                    </div>
+
+                    <div>
+                        <label for="tension">Tension artérielle</label>
+                        <input type="text" id="tension"
+                               placeholder="Ex : 12/8" required>
+                    </div>
+
+                    <div>
+                        <label for="poids">Poids (kg)</label>
+                        <input type="number" id="poids"
+                               step="0.1" min="0" required>
+                    </div>
+
+                    <div>
+                        <label for="pouls">Pouls (bpm)</label>
+                        <input type="number" id="pouls"
+                               min="0" required>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Ordonnance -->
+            <section class="form-section">
+                <h2>3. Ordonnance</h2>
+
+                <div id="liste-medicaments"></div>
+
+                <button type="button" id="ajouter-medicament">
+                    + Ajouter un médicament
+                </button>
+            </section>
+
+            <!-- Actions -->
+            <div class="form-actions">
+                <a href="index.html" class="btn-cancel">Annuler</a>
+                <button type="submit">Enregistrer la consultation</button>
+            </div>
+
+            <p id="message-consultation"></p>
+
+        </form>
+    </main>
+
+    <script src="ajouter-consultation.js"></script>
+
+</body>
+</html>

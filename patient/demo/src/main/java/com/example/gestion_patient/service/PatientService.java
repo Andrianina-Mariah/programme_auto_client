@@ -59,4 +59,8 @@ public class PatientService {
     public void supprimer(Long id) {
         patientRepository.deleteById(id);
     }
+
+    public Optional<Patient> trouverAvecConsultations(Long id) {
+        return patientRepository.trouverAvecConsultations(id);
+    }
 }

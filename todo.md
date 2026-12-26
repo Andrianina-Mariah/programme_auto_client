@@ -318,7 +318,7 @@ Un système dans lequel chaque patient possède un QR code permettant d'accéder
 
 ```text
                  SPRINT 1
-     
+   
                   MySQL
                     |
                     v
@@ -369,7 +369,6 @@ Un système dans lequel chaque patient possède un QR code permettant d'accéder
 
 **Remarque :** le programme autonome récupère les patients par l'API Spring Boot. Il n'a donc pas besoin d'un accès direct à MySQL pour cette opération. Le repository Spring Boot reste responsable de l'accès à la base de données.
 
-
 # TODO — Programme autonome de gestion des patients avec RabbitMQ
 
 ## Architecture générale
@@ -387,22 +386,22 @@ Un système dans lequel chaque patient possède un QR code permettant d'accéder
 
 ## 1. Préparation de l'environnement
 
-- [ ] Installer Erlang/OTP.
-- [ ] Installer RabbitMQ Server.
-- [ ] Activer le service RabbitMQ.
-- [ ] Activer RabbitMQ Management Plugin.
-- [ ] Vérifier l'accès à l'interface RabbitMQ.
-- [ ] Vérifier que le port 5672 est accessible.
-- [ ] Créer la queue `patient-queue`.
+- [X] Installer Erlang/OTP.
+- [X] Installer RabbitMQ Server.
+- [X] Activer le service RabbitMQ.
+- [X] Activer RabbitMQ Management Plugin.
+- [X] Vérifier l'accès à l'interface RabbitMQ.
+- [X] Vérifier que le port 5672 est accessible.
+- [X] Créer la queue `patient-queue`.
 
 ## 2. Gestion des patients — Spring Boot
 
-- [ ] Créer la base de données MySQL.
-- [ ] Créer la table `patient`.
-- [ ] Configurer la connexion MySQL dans Spring Boot.
-- [ ] Créer l'entité `Patient`.
-- [ ] Créer `PatientRepository`.
-- [ ] Créer `PatientController`.
+- [X] Créer la base de données MySQL.
+- [X] Créer la table `patient`.
+- [X] Configurer la connexion MySQL dans Spring Boot.
+- [X] Créer l'entité `Patient`.
+- [X] Créer `PatientRepository`.
+- [X] Créer `PatientController`.
 - [ ] Implémenter Create Patient.
 - [ ] Implémenter Read Patients.
 - [ ] Implémenter Read Patient by ID.
@@ -412,9 +411,9 @@ Un système dans lequel chaque patient possède un QR code permettant d'accéder
 
 ## 3. Producer — Spring Boot vers RabbitMQ
 
-- [ ] Ajouter la dépendance Spring AMQP.
-- [ ] Configurer la connexion à RabbitMQ.
-- [ ] Configurer la queue `patient-queue`.
+- [X] Ajouter la dépendance Spring AMQP.
+- [X] Configurer la connexion à RabbitMQ.
+- [X] Configurer la queue `patient-queue`.
 - [ ] Créer une classe `PatientProducer`.
 - [ ] Envoyer l'identifiant du patient après son enregistrement réussi en base.
 - [ ] Envoyer l'identifiant sous forme de chaîne de caractères.
@@ -423,7 +422,7 @@ Un système dans lequel chaque patient possède un QR code permettant d'accéder
 
 ## 4. Consumer — Programme Java autonome
 
-- [ ] Conserver le projet autonome `qr-client`.
+- [X] Conserver le projet autonome `qr-client`.
 - [ ] Ajouter le client Java RabbitMQ.
 - [ ] Configurer la connexion au Message Broker.
 - [ ] Créer une classe `PatientConsumer`.

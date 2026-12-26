@@ -86,5 +86,5 @@ thread principal
 streaming processing: marche en parallèle
 bach processing: en attente
 pas de profil mais saisi de consultation
-lien andehananle qrcode -> qui appelle une api mais pas jusqu'en base
-cdn: autre app manana virtual host mitotona ao amle qrcode
+lien ou vas le qrcode -> qui appelle une api mais pas jusqu'en base
+cdn: autre app qui a une virtual host qui arrive dans le qrcode

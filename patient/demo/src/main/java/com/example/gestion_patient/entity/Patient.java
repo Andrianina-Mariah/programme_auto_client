@@ -1,15 +1,17 @@
 package com.example.gestion_patient.entity;
 
 import java.time.LocalDate;
+import java.util.List;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
-import jakarta.persistence.Column;
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 @Table(name = "patient")
@@ -32,6 +34,8 @@ public class Patient {
     private LocalDate dateNaissance;
     private String sexe;
     private String telephone;
+    @OneToMany(mappedBy = "patient")
+    private List<Consultation> consultations;
 
     public Patient() {
     }
@@ -90,5 +94,9 @@ public class Patient {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public List<Consultation> getConsultations() {
+        return consultations;
     }
 }
