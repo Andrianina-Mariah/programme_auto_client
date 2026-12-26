@@ -71,3 +71,9 @@ qr-client/
         │
         └── resources/
             └── application.properties
+
+dans qr-client démarrer rabbitmq: 
+mvn exec:java -Dexec.mainClass="com.example.client.consumer.PatientConsumer"
+
+Générer de nouveaux qr code pour les patient déjà là:
+mvn exec:java -Dexec.mainClass="com.example.client.Main"

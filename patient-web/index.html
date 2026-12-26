@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedCare - Gestion des patients</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="logo">
+            <span class="logo-icon">✚</span>
+            <div>
+                <h1>MedCare</h1>
+                <p>Gestion médicale</p>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#recherche">Patients</a>
+            <a href="#patient">Dossiers médicaux</a>
+            <a href="#consultations">Consultations</a>
+            <a href="ajouter-patient.html">Nouveau patient</a>
+            <a href="ajouter-consultation.html">Nouvelle Consultation</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <div class="page-heading">
+            <div>
+                <p class="breadcrumb">Accueil / Patients</p>
+                <h2>Gestion des patients</h2>
+                <p class="subtitle">Consultez les informations et les dossiers médicaux.</p>
+            </div>
+        </div>
+
+        <section id="recherche" class="search-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">ESPACE PATIENT</span>
+                    <h2>Rechercher un patient</h2>
+                </div>
+                <span class="section-icon">⌕</span>
+            </div>
+
+            <div class="recherche-container">
+                <select id="patient-select" onchange="selectionnerPatient()">
+                    <option value="">Chargement des patients...</option>
+                </select>
+
+                <button onclick="rechercherPatient()">Rechercher</button>
+            </div>
+        </section>
+
+        <div class="patient-layout">
+
+            <section id="patient" class="patient-card">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">DOSSIER MÉDICAL</span>
+                        <h2>Informations du patient</h2>
+                    </div>
+                    <span class="section-icon">♙</span>
+                </div>
+
+                <div id="patient-informations">
+                    Chargement des informations...
+                </div>
+            </section>
+
+            <section id="qr-code" class="qr-card">
+                <span class="eyebrow">IDENTIFICATION</span>
+                <h2>QR Code patient</h2>
+
+                <div class="qr-container">
+                    <img id="qr-image" src="" alt="QR Code du patient">
+                </div>
+
+                <p>Scannez ce code pour accéder au dossier du patient.</p>
+            </section>
+
+        </div>
+
+        <section id="consultations" class="consultations-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">SUIVI MÉDICAL</span>
+                    <h2>Historique des consultations</h2>
+                </div>
+                <span class="section-icon">▤</span>
+            </div>
+
+            <div id="liste-consultations">
+                Chargement des consultations...
+            </div>
+        </section>
+
+        <footer>
+            <p>MedCare — Système de gestion des dossiers médicaux</p>
+        </footer>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
