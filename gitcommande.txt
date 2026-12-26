@@ -1,8 +1,8 @@
 Responsable
 git checkout main
 git pull origin main
-git checkout -b dev
-git push -u origin dev
+git checkout -b sprint-2-php
+git push -u origin sprint-2-php
 
 Ty atao in-1 refa nanokatra voalohany anle dev
 git fetch

@@ -14,7 +14,7 @@ public class QRCodeGenerator {
 
     // Adresse de base du futur endpoint PHP
     private static final String BASE_URL =
-            "http://localhost/patient.php?id=";
+            "http://192.168.16.115/patient-api/patient/";
 
     public void genererQRCode(Long patientId, String cheminFichier)
             throws Exception {

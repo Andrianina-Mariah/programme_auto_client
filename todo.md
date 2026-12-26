@@ -108,7 +108,7 @@ mvn archetype:generate -DgroupId=com.example.client -DartifactId=qr-client -Darc
 - [X] Convertir le JSON en objets `Patient`.
 - [X] Parcourir tous les patients récupérés.
 
-Explication: 
+Explication:
 
 HttpClient	Permet d'envoyer des requêtes HTTP
 HttpRequest	Représente la requête GET
@@ -157,7 +157,7 @@ Exemple :
 
 ### 4.3. Configuration du CDN
 
-- [X] Configurer un serveur HTTP pour rendre les images accessibles: 
+- [X] Configurer un serveur HTTP pour rendre les images accessibles:
   sudo ln -s "$(pwd)/cdn" /opt/lampp/htdocs/cdn
 - [X] Définir le chemin public des images.
 - [X] Vérifier qu'un navigateur peut afficher les QR codes.
@@ -220,9 +220,9 @@ Faire en sorte que chaque QR code permette d'accéder à une URL PHP contenant l
 
 ## 1. Définition de l'URL contenue dans le QR code
 
-- [ ] Définir l'URL de base du serveur PHP.
-- [ ] Définir le format de l'URL pour accéder à un patient.
-- [ ] Associer dynamiquement l'identifiant du patient à l'URL.
+- [X] Définir l'URL de base du serveur PHP.
+- [X] Définir le format de l'URL pour accéder à un patient.
+- [X] Associer dynamiquement l'identifiant du patient à l'URL.
 
 Exemple :
 
@@ -234,11 +234,11 @@ Le QR code contient cette URL et non le chemin du fichier JPEG.
 
 ## 2. Modification du générateur QR code
 
-- [ ] Modifier la construction de l'URL dans `QRCodeGenerator`.
-- [ ] Utiliser l'URL PHP comme contenu du QR code.
-- [ ] Générer les QR codes avec les nouvelles URL.
-- [ ] Remplacer les anciens QR codes si nécessaire.
-- [ ] Vérifier que chaque QR code pointe vers le bon patient.
+- [X] Modifier la construction de l'URL dans `QRCodeGenerator`.
+- [X] Utiliser l'URL PHP comme contenu du QR code.
+- [X] Générer les QR codes avec les nouvelles URL.
+- [X] Remplacer les anciens QR codes si nécessaire.
+- [X] Vérifier que chaque QR code pointe vers le bon patient.
 
 ## 3. Développement du programme PHP
 
@@ -318,7 +318,7 @@ Un système dans lequel chaque patient possède un QR code permettant d'accéder
 
 ```text
                  SPRINT 1
-           
+       
                   MySQL
                     |
                     v
