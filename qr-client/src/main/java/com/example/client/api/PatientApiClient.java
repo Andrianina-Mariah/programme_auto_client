@@ -53,4 +53,25 @@ public class PatientApiClient {
 
         return patients;
     }
+
+    public Patient getPatientById(Long id) throws Exception {
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(API_URL + "/" + id))
+                .GET()
+                .build();
+
+        HttpResponse<String> response = httpClient.send(
+                request,
+                HttpResponse.BodyHandlers.ofString()
+        );
+
+        if (response.statusCode() != 200) {
+                throw new RuntimeException(
+                        "Erreur API : " + response.statusCode()
+                );
+        }
+
+        return objectMapper.readValue(response.body(), Patient.class);
+    }
 }

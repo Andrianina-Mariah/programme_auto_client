@@ -1,24 +1,32 @@
 package com.example.gestion_patient.service;
 
-import com.example.gestion_patient.entity.Patient;
-import com.example.gestion_patient.repository.PatientRepository;
-
-import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
+
+import org.springframework.stereotype.Service;
+
+import com.example.gestion_patient.entity.Patient;
+import com.example.gestion_patient.repository.PatientRepository;
 
 @Service
 public class PatientService {
 
     private final PatientRepository patientRepository;
+    private final PatientProducer patientProducer;
 
-    public PatientService(PatientRepository patientRepository) {
+    public PatientService(PatientRepository patientRepository, PatientProducer patientProducer) {
         this.patientRepository = patientRepository;
+        this.patientProducer = patientProducer;
     }
 
     // Ajouter un patient
     public Patient ajouter(Patient patient) {
-        return patientRepository.save(patient);
+
+        Patient patientEnregistre = patientRepository.save(patient);
+
+        patientProducer.envoyerPatient(patientEnregistre.getId());
+
+        return patientEnregistre;
     }
 
     // Récupérer tous les patients
